@@ -1,0 +1,1017 @@
+/* =========================================================================
+   Student Monitoring System - Main Stylesheet
+   Theme: Premium Academic Varsity / Collegiate Theme
+   ========================================================================= */
+
+:root {
+  /* Premium Collegiate Varsity Palette */
+  --sms-navy: #0F1D3A;        /* Dark Oxford Blue */
+  --sms-navy-dark: #0A1428;   /* Deep Library Navy */
+  --sms-blue: #800020;        /* Burgundy / Crimson */
+  --sms-sky: #C5A059;         /* Varsity Antique Gold */
+  --sms-sky-light: #F9F7F1;   /* Warm Academic Ivory */
+  --sms-gray-bg: #F4F1EA;     /* Soft Paper Gray-Cream */
+  --sms-gray-100: #EAE5D9;    /* Muted Academic Border */
+  --sms-gray-300: #D5CDBA;    /* Vintage Card Line */
+  --sms-gray-500: #8E8575;    /* Parchment Shadow */
+  --sms-text: #1F1F1F;        /* Soft Dark Black */
+  --sms-text-muted: #5C5549;  /* Muted Slate Brown */
+  --sms-white: #FFFFFF;
+  --sms-success: #1E4D2B;     /* Ivy Dark Green */
+  --sms-warning: #C59B27;     /* Old Gold Accent */
+  --sms-danger: #9B111E;      /* Crimson Red */
+
+  --sms-radius: 12px;
+  --sms-radius-sm: 8px;
+  --sms-shadow: 0 6px 18px rgba(15, 29, 58, 0.05);
+  --sms-shadow-hover: 0 12px 28px rgba(15, 29, 58, 0.1);
+
+  --sms-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sms-font-body: "Plus Jakarta Sans", "Inter", "Segoe UI", sans-serif;
+
+  --sms-sidebar-width: 280px;
+}
+
+/* ---------- Dark mode overrides ---------- */
+[data-theme="dark"] {
+  --sms-gray-bg: #0C121C;
+  --sms-gray-100: #141C2B;
+  --sms-gray-300: #232E43;
+  --sms-white: #0E1624;
+  --sms-text: #F1EDDF;
+  --sms-text-muted: #A39B8E;
+  --sms-sky-light: #162030;
+  --sms-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --sms-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --sms-navy: #182C4D;
+  --sms-navy-dark: #0D1B32;
+  --sms-blue: #C5A059;
+  --sms-sky: #E3C588;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sms-font-body);
+  background: var(--sms-gray-bg);
+  color: var(--sms-text);
+  margin: 0;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .sms-display {
+  font-family: var(--sms-font-display);
+  color: var(--sms-text);
+}
+
+a { text-decoration: none; }
+
+/* ============================= LAYOUT ================================= */
+
+.sms-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sms-sidebar {
+  width: var(--sms-sidebar-width);
+  min-width: var(--sms-sidebar-width);
+  background: linear-gradient(180deg, var(--sms-navy) 0%, var(--sms-navy-dark) 100%);
+  color: #dce6f7;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  transition: transform 0.25s ease;
+}
+
+.sms-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sms-sidebar__brand .sms-logo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sms-sky), var(--sms-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sms-sidebar__brand-text {
+  font-family: var(--sms-font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #fff;
+}
+.sms-sidebar__brand-text small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: #9db3d6;
+}
+
+.sms-nav {
+  padding: 16px 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sms-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--sms-radius-sm);
+  color: #b9c9e6;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sms-nav__link i { width: 18px; text-align: center; font-size: 15px; }
+
+.sms-nav__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.sms-nav__link.active {
+  background: linear-gradient(135deg, var(--sms-blue), var(--sms-sky));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 111, 237, 0.35);
+}
+
+.sms-sidebar__footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #8fa4c7;
+}
+
+/* ---------- Main content ---------- */
+.sms-main {
+  margin-left: var(--sms-sidebar-width);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top navbar ---------- */
+.sms-topbar {
+  height: 72px;
+  background: var(--sms-white);
+  border-bottom: 1px solid var(--sms-gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.sms-topbar__title h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.sms-topbar__title p {
+  font-size: 12.5px;
+  color: var(--sms-text-muted);
+  margin: 0;
+}
+
+.sms-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sms-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--sms-gray-300);
+  background: var(--sms-white);
+  color: var(--sms-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.sms-icon-btn:hover {
+  background: var(--sms-sky-light);
+  color: var(--sms-blue);
+  border-color: var(--sms-sky);
+}
+
+.sms-admin-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--sms-gray-100);
+}
+.sms-admin-chip__avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sms-navy), var(--sms-blue));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 13px;
+}
+.sms-admin-chip span { font-size: 13px; font-weight: 600; }
+
+.sms-content {
+  padding: 26px 28px 60px;
+}
+
+/* Mobile toggle */
+.sms-sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--sms-text);
+  cursor: pointer;
+}
+
+/* ============================= CARDS =================================== */
+
+.sms-card {
+  background: var(--sms-white);
+  border-radius: var(--sms-radius);
+  box-shadow: var(--sms-shadow);
+  border: 1px solid var(--sms-gray-300);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.sms-card:hover { box-shadow: var(--sms-shadow-hover); }
+
+.sms-card__body { padding: 22px; }
+
+.sms-stat-card {
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sms-stat-card__icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #fff; flex-shrink: 0;
+}
+
+.sms-stat-card__value {
+  font-family: var(--sms-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.sms-stat-card__label {
+  font-size: 12.5px;
+  color: var(--sms-text-muted);
+  font-weight: 500;
+}
+
+.sms-gradient--blue { background: linear-gradient(135deg, var(--sms-blue), var(--sms-sky)); }
+.sms-gradient--navy { background: linear-gradient(135deg, var(--sms-navy), var(--sms-blue)); }
+.sms-gradient--green { background: linear-gradient(135deg, #17995f, var(--sms-success)); }
+.sms-gradient--amber { background: linear-gradient(135deg, #e08e0b, var(--sms-warning)); }
+
+.sms-university-card {
+  padding: 24px;
+  position: relative;
+}
+.sms-university-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.sms-university-card__badge {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--sms-sky-light); color: var(--sms-blue); font-size: 20px;
+}
+.sms-university-card__name { font-weight: 600; font-size: 16px; margin: 0; }
+.sms-university-card__location { font-size: 12.5px; color: var(--sms-text-muted); }
+
+.sms-university-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sms-university-card__stat {
+  background: var(--sms-gray-100);
+  border-radius: var(--sms-radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+}
+.sms-university-card__stat strong { display: block; font-size: 17px; font-family: var(--sms-font-display); }
+.sms-university-card__stat span { font-size: 11px; color: var(--sms-text-muted); }
+
+/* ============================= BUTTONS ================================= */
+
+.btn-sms-primary {
+  background: linear-gradient(135deg, var(--sms-blue), var(--sms-sky));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--sms-radius-sm);
+  padding: 10px 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 6px 16px rgba(47, 111, 237, 0.25);
+}
+.btn-sms-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(47, 111, 237, 0.32);
+  color: #fff;
+}
+
+.btn-sms-outline {
+  background: transparent;
+  border: 1.5px solid var(--sms-gray-300);
+  color: var(--sms-text);
+  font-weight: 600;
+  border-radius: var(--sms-radius-sm);
+  padding: 9px 16px;
+  transition: all 0.15s ease;
+}
+.btn-sms-outline:hover {
+  border-color: var(--sms-blue);
+  color: var(--sms-blue);
+  background: var(--sms-sky-light);
+}
+
+.btn-sms-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--sms-gray-300);
+  background: var(--sms-white);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--sms-text-muted);
+  transition: all 0.15s ease;
+}
+.btn-sms-icon:hover { transform: translateY(-1px); }
+.btn-sms-icon--view:hover { color: var(--sms-blue); border-color: var(--sms-blue); background: var(--sms-sky-light); }
+.btn-sms-icon--edit:hover { color: var(--sms-warning); border-color: var(--sms-warning); background: #fdf3e2; }
+.btn-sms-icon--delete:hover { color: var(--sms-danger); border-color: var(--sms-danger); background: #fdeaea; }
+
+/* ============================= TABLE =================================== */
+
+.sms-table-wrap {
+  background: var(--sms-white);
+  border-radius: var(--sms-radius);
+  box-shadow: var(--sms-shadow);
+  border: 1px solid var(--sms-gray-300);
+  overflow: hidden;
+}
+
+.sms-table { width: 100%; border-collapse: collapse; margin: 0; }
+.sms-table thead th {
+  background: var(--sms-gray-100);
+  color: var(--sms-text-muted);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sms-gray-300);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.sms-table thead th:hover { color: var(--sms-blue); }
+.sms-table tbody td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--sms-gray-100);
+  vertical-align: middle;
+}
+.sms-table tbody tr { transition: background 0.15s ease; }
+.sms-table tbody tr:hover { background: var(--sms-sky-light); }
+.sms-table tbody tr:last-child td { border-bottom: none; }
+
+.sms-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  object-fit: cover; background: var(--sms-gray-300);
+  border: 1px solid var(--sms-gray-300);
+}
+.sms-avatar-fallback {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--sms-navy), var(--sms-blue));
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+
+.sms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.sms-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sms-badge--active { background: #e5f8ef; color: var(--sms-success); }
+.sms-badge--inactive { background: #f1f3f6; color: var(--sms-text-muted); }
+.sms-badge--graduated { background: #e9edfb; color: var(--sms-blue); }
+.sms-badge--suspended { background: #fdeaea; color: var(--sms-danger); }
+
+/* ============================= FORMS =================================== */
+
+.sms-form-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sms-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-control, .form-select {
+  border-radius: var(--sms-radius-sm);
+  border: 1.5px solid var(--sms-gray-300);
+  padding: 10px 14px;
+  font-size: 14px;
+  background: var(--sms-white);
+  color: var(--sms-text);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--sms-blue);
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+}
+.invalid-feedback { font-size: 12px; }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--sms-danger); }
+
+.sms-photo-drop {
+  border: 2px dashed var(--sms-gray-300);
+  border-radius: var(--sms-radius-sm);
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--sms-gray-100);
+}
+.sms-photo-drop:hover { border-color: var(--sms-blue); background: var(--sms-sky-light); }
+.sms-photo-drop img { max-width: 110px; max-height: 110px; border-radius: 50%; object-fit: cover; }
+
+/* ============================= MISC ==================================== */
+
+.sms-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.sms-search-box {
+  position: relative;
+  min-width: 260px;
+}
+.sms-search-box i {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--sms-text-muted); font-size: 13px;
+}
+.sms-search-box input {
+  padding-left: 38px;
+  border-radius: 999px;
+}
+
+.sms-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sms-filter-bar .form-select {
+  width: auto;
+  min-width: 140px;
+  font-size: 13px;
+  padding: 8px 32px 8px 12px;
+}
+
+.sms-spinner-overlay {
+  position: fixed; inset: 0;
+  background: rgba(244, 247, 251, 0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2000;
+}
+[data-theme="dark"] .sms-spinner-overlay { background: rgba(15, 26, 43, 0.75); }
+
+.sms-spinner {
+  width: 46px; height: 46px;
+  border: 4px solid var(--sms-gray-300);
+  border-top-color: var(--sms-blue);
+  border-radius: 50%;
+  animation: sms-spin 0.8s linear infinite;
+}
+@keyframes sms-spin { to { transform: rotate(360deg); } }
+
+.sms-toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sms-toast {
+  background: var(--sms-white);
+  border-left: 4px solid var(--sms-blue);
+  box-shadow: var(--sms-shadow-hover);
+  border-radius: 10px;
+  padding: 14px 18px;
+  min-width: 280px;
+  max-width: 360px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: sms-toast-in 0.25s ease;
+}
+.sms-toast--success { border-left-color: var(--sms-success); }
+.sms-toast--error { border-left-color: var(--sms-danger); }
+.sms-toast--info { border-left-color: var(--sms-blue); }
+.sms-toast i { margin-top: 2px; }
+.sms-toast strong { display: block; font-size: 13.5px; }
+.sms-toast p { margin: 2px 0 0; font-size: 12.5px; color: var(--sms-text-muted); }
+@keyframes sms-toast-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.sms-fade-in { animation: sms-fade-in 0.3s ease; }
+@keyframes sms-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sms-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--sms-text-muted);
+}
+.sms-empty-state i { font-size: 42px; color: var(--sms-gray-300); margin-bottom: 14px; }
+
+.sms-profile-header {
+  background: linear-gradient(135deg, var(--sms-navy), var(--sms-blue) 70%, var(--sms-sky));
+  border-radius: var(--sms-radius);
+  padding: 30px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+.sms-profile-header__photo {
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.6);
+  object-fit: cover; background: rgba(255,255,255,0.15);
+}
+.sms-profile-header h2 { color: #fff; margin: 0 0 4px; }
+.sms-profile-header p { margin: 0; color: rgba(255,255,255,0.85); font-size: 13.5px; }
+
+.sms-detail-group { margin-bottom: 22px; }
+.sms-detail-group h6 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--sms-text-muted); font-weight: 700; margin-bottom: 12px;
+}
+.sms-detail-row {
+  display: flex; justify-content: space-between;
+  padding: 9px 0; border-bottom: 1px solid var(--sms-gray-100);
+  font-size: 13.5px;
+}
+.sms-detail-row span:first-child { color: var(--sms-text-muted); }
+.sms-detail-row span:last-child { font-weight: 600; }
+
+.sms-pagination { display: flex; align-items: center; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.sms-pagination button {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid var(--sms-gray-300); background: var(--sms-white);
+  color: var(--sms-text); font-size: 13px; cursor: pointer;
+}
+.sms-pagination button.active { background: var(--sms-blue); color: #fff; border-color: var(--sms-blue); }
+.sms-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============================= RESPONSIVE ============================== */
+
+@media (max-width: 991px) {
+  .sms-sidebar { transform: translateX(-100%); }
+  .sms-sidebar.show { transform: translateX(0); }
+  .sms-main { margin-left: 0; }
+  .sms-sidebar-toggle { display: inline-flex; }
+  .sms-university-card__stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 576px) {
+  .sms-content { padding: 18px; }
+  .sms-topbar { padding: 0 16px; }
+  .sms-search-box { min-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===================== COLLEGIAL / VARSITY THEME STYLES ===================== */
+
+.varsity-landing {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.varsity-hero {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.varsity-hero::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--sms-sky);
+  margin: 20px auto 0;
+}
+
+.varsity-hero h1 {
+  font-family: var(--sms-font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--sms-navy);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.varsity-hero p {
+  font-size: 1.15rem;
+  color: var(--sms-text-muted);
+}
+
+.varsity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 30px;
+  perspective: 1000px;
+}
+
+.varsity-card {
+  background: var(--sms-white);
+  border: 1px solid var(--sms-gray-100);
+  border-radius: var(--sms-radius);
+  box-shadow: var(--sms-shadow);
+  padding: 24px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  min-height: 280px;
+}
+
+.varsity-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--sms-blue);
+}
+
+.varsity-card:nth-child(2)::before {
+  background: var(--sms-sky);
+}
+
+.varsity-card:nth-child(3)::before {
+  background: var(--sms-success);
+}
+
+.varsity-card:hover {
+  transform: translateY(-8px) rotateX(1deg) rotateY(1deg) scale(1.02);
+  box-shadow: 0 20px 40px rgba(15, 29, 58, 0.16);
+  border-color: var(--sms-sky);
+}
+
+/* Horizontal header containing the square icon and university name side-by-side */
+.varsity-card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.varsity-shield {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px; /* Square with rounded corners as requested */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sms-sky-light);
+  border: 2px solid var(--sms-gray-100);
+  font-size: 26px;
+  color: var(--sms-blue);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.varsity-card:hover .varsity-shield {
+  transform: scale(1.08) translateZ(10px);
+  background: var(--sms-blue);
+  color: #fff;
+  border-color: var(--sms-blue);
+}
+
+.varsity-card:nth-child(2):hover .varsity-shield {
+  background: var(--sms-sky);
+  color: #fff;
+  border-color: var(--sms-sky);
+}
+
+.varsity-card:nth-child(3):hover .varsity-shield {
+  background: var(--sms-success);
+  color: #fff;
+  border-color: var(--sms-success);
+}
+
+.varsity-name {
+  font-family: var(--sms-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sms-navy);
+  margin-bottom: 2px;
+  line-height: 1.25;
+}
+
+.varsity-location {
+  font-size: 12px;
+  color: var(--sms-text-muted);
+}
+
+.varsity-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  margin-top: 10px;
+}
+
+.varsity-stat-box {
+  background: var(--sms-sky-light);
+  border-radius: var(--sms-radius-sm);
+  padding: 10px 4px;
+  border: 1px solid var(--sms-gray-100);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.varsity-card:hover .varsity-stat-box {
+  transform: translateZ(5px);
+}
+
+.varsity-stat-box strong {
+  display: block;
+  font-family: var(--sms-font-display);
+  font-size: 16px;
+  color: var(--sms-navy);
+}
+
+.varsity-stat-box span {
+  font-size: 10px;
+  color: var(--sms-text-muted);
+}
+
+.varsity-action {
+  font-family: var(--sms-font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: var(--sms-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  border-top: 1px solid var(--sms-gray-100);
+  padding-top: 14px;
+}
+
+/* Scoped Header details */
+.univ-header-card {
+  background: var(--sms-white);
+  border-radius: var(--sms-radius);
+  border: 1px solid var(--sms-gray-100);
+  box-shadow: var(--sms-shadow);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.univ-info-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.univ-info-left .varsity-shield {
+  margin: 0;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  border-radius: 12px;
+}
+
+.univ-title-text h2 {
+  font-family: var(--sms-font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--sms-navy);
+}
+
+.univ-title-text p {
+  margin: 0;
+  color: var(--sms-text-muted);
+  font-size: 13px;
+}
+
+/* Modals collegiate styles */
+.modal-content {
+  border-radius: var(--sms-radius);
+  border: 1px solid var(--sms-gray-300);
+  box-shadow: 0 10px 30px rgba(10, 20, 40, 0.25);
+  background: var(--sms-white);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--sms-gray-100);
+  background: var(--sms-sky-light);
+  border-top-left-radius: var(--sms-radius);
+  border-top-right-radius: var(--sms-radius);
+  padding: 18px 24px;
+}
+
+.modal-title {
+  font-family: var(--sms-font-display);
+  font-weight: 600;
+  color: var(--sms-navy);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--sms-gray-100);
+  padding: 16px 24px;
+}
+
+/* Sidebar toggle helper for full-width landing */
+.sms-app.hide-sidebar .sms-sidebar {
+  display: none !important;
+}
+.sms-app.hide-sidebar .sms-main {
+  margin-left: 0 !important;
+}
+
+/* ===================== STUDENT GRID CARD STYLES ===================== */
+
+.student-card {
+  background: var(--sms-white);
+  border-radius: var(--sms-radius);
+  border: 1px solid var(--sms-gray-100);
+  box-shadow: var(--sms-shadow);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sms-shadow-hover);
+  border-color: var(--sms-sky);
+}
+
+.student-card__avatar-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 14px;
+}
+
+.student-card__avatar-wrap img,
+.student-card__avatar-wrap .sms-avatar-fallback {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--sms-sky-light);
+  box-shadow: var(--sms-shadow);
+}
+
+.student-card__name {
+  font-family: var(--sms-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sms-navy);
+  margin-bottom: 2px;
+}
+
+.student-card__id {
+  font-size: 11px;
+  color: var(--sms-text-muted);
+  font-family: monospace;
+  background: var(--sms-sky-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.student-card__info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  border-bottom: 1px dashed var(--sms-gray-100);
+  padding: 6px 0;
+}
+
+.student-card__info span:first-child {
+  color: var(--sms-text-muted);
+}
+
+.student-card__info span:last-child {
+  font-weight: 600;
+  color: var(--sms-text);
+}
+
+.student-card__progress-wrap {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.student-card__progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.student-card__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  border-top: 1px solid var(--sms-gray-100);
+  padding-top: 12px;
+}
+
+
+

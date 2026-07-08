@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Student Monitoring System</title>
+<link rel="icon" href="data:,">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sms-app hide-sidebar" id="smsApp">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sms-sidebar">
+    <div class="sms-sidebar__brand">
+      <div class="sms-logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="sms-sidebar__brand-text">Student Monitoring<small>Admin Console</small></div>
+    </div>
+    <nav class="sms-nav">
+      <a href="#" class="sms-nav__link active" id="sidebarHomeLink"><i class="fa-solid fa-house"></i> Home / Campus Portal</a>
+      <a href="#" class="sms-nav__link" id="sidebarUniversityLabel" style="cursor: pointer; font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.5px; margin-top: 15px; display: none; color: #b9c9e6;"><i class="fa-solid fa-building-columns"></i> Scoped Campus</a>
+      <a href="#" class="sms-nav__link" id="sidebarStudentsLink" style="padding-left: 20px; display: none; color: #b9c9e6;"><i class="fa-solid fa-user-graduate"></i> Students List</a>
+    </nav>
+    <div class="sms-sidebar__footer">© 2026 Student Monitoring System<br>v1.0.0</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="sms-main">
+    <header class="sms-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="sms-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="sms-topbar__title">
+          <h1 id="topbarTitle">University Portal</h1>
+          <p id="topbarSubtitle">Select a campus to proceed</p>
+        </div>
+      </div>
+      <div class="sms-topbar__actions">
+        <label class="sms-icon-btn" style="cursor:pointer;" title="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+          <input type="checkbox" id="darkModeToggle" class="d-none">
+        </label>
+        <div class="sms-admin-chip">
+          <div class="sms-admin-chip__avatar">AD</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="sms-content">
+      <!-- 1. UNIVERSITY SELECTION SCREEN -->
+      <div id="selectionScreen" class="varsity-landing sms-fade-in">
+        <div class="varsity-hero">
+          <h1>Student Monitoring System</h1>
+          <p>Choose an institution to manage and monitor student performance</p>
+        </div>
+        <div class="varsity-grid" id="universityGrid">
+          <!-- Dynamically populated -->
+          <div class="text-center py-5"><div class="sms-spinner m-auto"></div></div>
+        </div>
+      </div>
+
+      <!-- 2. SCOPED UNIVERSITY DASHBOARD -->
+      <div id="dashboardScreen" class="sms-fade-in d-none">
+        
+        <!-- Scoped University Header Card -->
+        <div class="univ-header-card">
+          <div class="univ-info-left">
+            <div class="varsity-shield" id="univHeaderShield"><i class="fa-solid fa-building-columns"></i></div>
+            <div class="univ-title-text">
+              <h2 id="univHeaderName">-</h2>
+              <p id="univHeaderLocation"><i class="fa-solid fa-location-dot me-1"></i>-</p>
+            </div>
+          </div>
+          <button class="btn btn-sms-outline" id="changeUnivBtn"><i class="fa-solid fa-arrow-left-long me-2"></i>Change Campus</button>
+        </div>
+
+        <!-- Scoped Stats row -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <div class="sms-card sms-stat-card">
+              <div class="sms-stat-card__icon sms-gradient--navy"><i class="fa-solid fa-user-graduate"></i></div>
+              <div>
+                <div class="sms-stat-card__value" id="univStatStudents">-</div>
+                <div class="sms-stat-card__label">Total Students</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="sms-card sms-stat-card">
+              <div class="sms-stat-card__icon sms-gradient--green"><i class="fa-solid fa-calendar-check"></i></div>
+              <div>
+                <div class="sms-stat-card__value" id="univStatAttendance">-</div>
+                <div class="sms-stat-card__label">Avg. Attendance</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="sms-card sms-stat-card">
+              <div class="sms-stat-card__icon sms-gradient--amber"><i class="fa-solid fa-star"></i></div>
+              <div>
+                <div class="sms-stat-card__value" id="univStatCgpa">-</div>
+                <div class="sms-stat-card__label">Avg. CGPA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Performance Insights Alert -->
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <div class="sms-card p-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-left: 5px solid var(--sms-sky); background: var(--sms-sky-light);">
+              <div class="d-flex align-items-center gap-3">
+                <div style="font-size: 24px; color: var(--sms-sky);"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                  <h6 class="mb-0" style="font-weight: 700; color: var(--sms-navy);">Academic Performance Insights</h6>
+                  <p class="mb-0 text-muted" style="font-size: 13px;" id="insightsText">Generating campus insights...</p>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <div class="text-end">
+                  <span style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--sms-danger);">At Risk Students</span>
+                  <div style="font-size: 16px; font-weight: 700; color: var(--sms-danger);" id="insightsRiskCount">-</div>
+                </div>
+                <div class="text-end border-start ps-3">
+                  <span style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--sms-success);">Top Scholar GPA</span>
+                  <div style="font-size: 16px; font-weight: 700; color: var(--sms-success);" id="insightsTopGpa">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Listing Controls -->
+        <div class="sms-page-header">
+          <div class="sms-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="form-control" id="studentSearchInput" placeholder="Search students by name, roll, ID...">
+          </div>
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <!-- View Mode toggle group -->
+            <div class="btn-group me-2" role="group">
+              <button class="btn btn-sms-outline active" id="viewModeTableBtn" title="List View"><i class="fa-solid fa-list"></i></button>
+              <button class="btn btn-sms-outline" id="viewModeCardsBtn" title="Card Grid"><i class="fa-solid fa-grip"></i></button>
+            </div>
+            
+            <button class="btn btn-sms-outline" id="exportCsvBtn"><i class="fa-solid fa-file-export me-1"></i> Export CSV</button>
+            <label class="btn btn-sms-outline mb-0" style="cursor:pointer;">
+              <i class="fa-solid fa-file-import me-1"></i> Import CSV
+              <input type="file" id="importCsvInput" accept=".csv" class="d-none">
+            </label>
+            <button class="btn btn-sms-primary" id="openAddModalBtn"><i class="fa-solid fa-plus me-1"></i> Add Student</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="sms-filter-bar">
+          <select class="form-select" id="filterDepartment"></select>
+          <select class="form-select" id="filterYear"></select>
+          <select class="form-select" id="filterSemester"></select>
+          <select class="form-select" id="filterStatus"></select>
+          <button class="btn btn-sms-outline" id="clearFiltersBtn"><i class="fa-solid fa-filter-circle-xmark me-1"></i> Clear</button>
+        </div>
+
+        <!-- Table View container -->
+        <div class="sms-table-wrap" id="studentsTableWrap">
+          <div class="table-responsive">
+            <table class="sms-table mb-0">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th data-sort="student_id">Student ID <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="full_name">Full Name <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="roll_number">Roll No. <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="department">Department <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="year">Year <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="semester">Sem <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="attendance">Attendance <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="cgpa">CGPA <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th data-sort="status">Status <i class="fa-solid fa-sort sms-sort-icon"></i></th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr><td colspan="11" class="text-center text-muted py-4">Loading students...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card Grid View container -->
+        <div class="row g-3 d-none" id="studentsCardsGrid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+          <span class="text-muted" style="font-size:13px;" id="paginationSummary"></span>
+          <div class="sms-pagination" id="paginationControls"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- 1. Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addStudentModalLabel"><i class="fa-solid fa-user-plus me-2 text-primary"></i>Admit New Student</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="addStudentForm" novalidate enctype="multipart/form-data">
+        <div class="modal-body">
+          <input type="hidden" name="university_id" id="add_f_university_id">
+          
+          <div class="row g-3">
+            <!-- Photo Upload -->
+            <div class="col-12 col-md-3 text-center">
+              <label class="sms-form-label">Photo</label>
+              <label for="add_f_photo" class="sms-photo-drop d-block">
+                <img id="addPhotoPreview" class="d-none mb-2" alt="Preview">
+                <div id="addPhotoPlaceholder">
+                  <i class="fa-solid fa-camera fa-2x text-muted mb-2"></i>
+                  <p class="mb-0 text-muted" style="font-size:11px;">Upload Photo</p>
+                </div>
+              </label>
+              <input type="file" id="add_f_photo" name="photo" accept="image/*" class="d-none">
+            </div>
+
+            <!-- Fields -->
+            <div class="col-12 col-md-9">
+              <div class="row g-3">
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Full Name</label>
+                  <input type="text" class="form-control" name="full_name" required placeholder="e.g. Priya Sharma">
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Student ID</label>
+                  <input type="text" class="form-control" name="student_id" required placeholder="e.g. STU061">
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Roll Number</label>
+                  <input type="text" class="form-control" name="roll_number" required placeholder="e.g. R1005">
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Department</label>
+                  <select class="form-select" name="department" id="add_f_department" required></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Year</label>
+              <select class="form-select" name="year" id="add_f_year" required></select>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Semester</label>
+              <select class="form-select" name="semester" id="add_f_semester" required></select>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Gender</label>
+              <select class="form-select" name="gender" id="add_f_gender" required></select>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Date of Birth</label>
+              <input type="date" class="form-control" name="dob" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Phone</label>
+              <input type="text" class="form-control" name="phone" placeholder="10-digit mobile" maxlength="10" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Email</label>
+              <input type="email" class="form-control" name="email" placeholder="student@example.edu" required>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Parent Name</label>
+              <input type="text" class="form-control" name="parent_name" placeholder="Parent name" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Parent Phone</label>
+              <input type="text" class="form-control" name="parent_phone" placeholder="10-digit mobile" maxlength="10" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Status</label>
+              <select class="form-select" name="status" id="add_f_status" required></select>
+            </div>
+
+            <div class="col-md-12 sms-form-group">
+              <label class="sms-form-label">Address</label>
+              <input type="text" class="form-control" name="address" placeholder="Street, City" required>
+            </div>
+
+            <!-- Marks Module Section -->
+            <div class="col-12 mt-3">
+              <h6 class="mb-3" style="font-weight: 700; color: var(--sms-navy); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; border-bottom: 1px solid var(--sms-gray-100); padding-bottom: 6px;">Semester Examination & Marks (Calculates GPA/CGPA)</h6>
+              <div class="row g-2">
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Internal 1 (30)</label>
+                  <input type="number" class="form-control marks-input-add" name="internal_1" min="0" max="30" step="0.1" value="0" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Internal 2 (30)</label>
+                  <input type="number" class="form-control marks-input-add" name="internal_2" min="0" max="30" step="0.1" value="0" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Assignments (10)</label>
+                  <input type="number" class="form-control marks-input-add" name="assignments" min="0" max="10" step="0.1" value="0" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Mid Exam (30)</label>
+                  <input type="number" class="form-control marks-input-add" name="mid" min="0" max="30" step="0.1" value="0" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Lab (50)</label>
+                  <input type="number" class="form-control marks-input-add" name="lab" min="0" max="50" step="0.1" value="0" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Final Exam (100)</label>
+                  <input type="number" class="form-control marks-input-add" name="final_exam" min="0" max="100" step="0.1" value="0" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Attendance (%)</label>
+              <input type="number" class="form-control" name="attendance" min="0" max="100" step="0.1" placeholder="0 - 100" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Calculated GPA</label>
+              <input type="number" class="form-control" id="add_calculated_gpa" name="gpa" min="0" max="10" step="0.01" value="0" readonly>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Calculated CGPA</label>
+              <input type="number" class="form-control" id="add_calculated_cgpa" name="cgpa" min="0" max="10" step="0.01" value="0" readonly required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sms-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sms-primary"><i class="fa-solid fa-floppy-disk me-1"></i>Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Edit Student Modal -->
+<div class="modal fade" id="editStudentModal" tabindex="-1" aria-labelledby="editStudentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editStudentModalLabel"><i class="fa-solid fa-user-pen me-2 text-warning"></i>Modify Student Profile</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="editStudentForm" novalidate enctype="multipart/form-data">
+        <input type="hidden" name="student_db_id" id="edit_student_db_id">
+        <div class="modal-body">
+          <input type="hidden" name="university_id" id="edit_f_university_id">
+          
+          <div class="row g-3">
+            <!-- Photo Upload -->
+            <div class="col-12 col-md-3 text-center">
+              <label class="sms-form-label">Photo</label>
+              <label for="edit_f_photo" class="sms-photo-drop d-block">
+                <img id="editPhotoPreview" class="d-none mb-2" alt="Preview">
+                <div id="editPhotoPlaceholder">
+                  <i class="fa-solid fa-camera fa-2x text-muted mb-2"></i>
+                  <p class="mb-0 text-muted" style="font-size:11px;">Upload Photo</p>
+                </div>
+              </label>
+              <input type="file" id="edit_f_photo" name="photo" accept="image/*" class="d-none">
+            </div>
+
+            <!-- Fields -->
+            <div class="col-12 col-md-9">
+              <div class="row g-3">
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Full Name</label>
+                  <input type="text" class="form-control" name="full_name" required>
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Student ID</label>
+                  <input type="text" class="form-control" name="student_id" required>
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Roll Number</label>
+                  <input type="text" class="form-control" name="roll_number" required>
+                </div>
+                <div class="col-md-6 sms-form-group">
+                  <label class="sms-form-label">Department</label>
+                  <select class="form-select" name="department" id="edit_f_department" required></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Year</label>
+              <select class="form-select" name="year" id="edit_f_year" required></select>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Semester</label>
+              <select class="form-select" name="semester" id="edit_f_semester" required></select>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Gender</label>
+              <select class="form-select" name="gender" id="edit_f_gender" required></select>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Date of Birth</label>
+              <input type="date" class="form-control" name="dob" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Phone</label>
+              <input type="text" class="form-control" name="phone" maxlength="10" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Email</label>
+              <input type="email" class="form-control" name="email" required>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Parent Name</label>
+              <input type="text" class="form-control" name="parent_name" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Parent Phone</label>
+              <input type="text" class="form-control" name="parent_phone" maxlength="10" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Status</label>
+              <select class="form-select" name="status" id="edit_f_status" required></select>
+            </div>
+
+            <div class="col-md-12 sms-form-group">
+              <label class="sms-form-label">Address</label>
+              <input type="text" class="form-control" name="address" required>
+            </div>
+
+            <!-- Marks Module Section -->
+            <div class="col-12 mt-3">
+              <h6 class="mb-3" style="font-weight: 700; color: var(--sms-navy); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; border-bottom: 1px solid var(--sms-gray-100); padding-bottom: 6px;">Semester Examination & Marks (Calculates GPA/CGPA)</h6>
+              <div class="row g-2">
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Internal 1 (30)</label>
+                  <input type="number" class="form-control marks-input-edit" name="internal_1" min="0" max="30" step="0.1" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Internal 2 (30)</label>
+                  <input type="number" class="form-control marks-input-edit" name="internal_2" min="0" max="30" step="0.1" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Assignments (10)</label>
+                  <input type="number" class="form-control marks-input-edit" name="assignments" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Mid Exam (30)</label>
+                  <input type="number" class="form-control marks-input-edit" name="mid" min="0" max="30" step="0.1" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Lab (50)</label>
+                  <input type="number" class="form-control marks-input-edit" name="lab" min="0" max="50" step="0.1" required>
+                </div>
+                <div class="col-6 col-md-2 sms-form-group">
+                  <label class="sms-form-label">Final Exam (100)</label>
+                  <input type="number" class="form-control marks-input-edit" name="final_exam" min="0" max="100" step="0.1" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Attendance (%)</label>
+              <input type="number" class="form-control" name="attendance" min="0" max="100" step="0.1" required>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Calculated GPA</label>
+              <input type="number" class="form-control" id="edit_calculated_gpa" name="gpa" min="0" max="10" step="0.01" readonly>
+            </div>
+            <div class="col-md-4 sms-form-group">
+              <label class="sms-form-label">Calculated CGPA</label>
+              <input type="number" class="form-control" id="edit_calculated_cgpa" name="cgpa" min="0" max="10" step="0.01" readonly required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sms-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sms-primary"><i class="fa-solid fa-floppy-disk me-1"></i>Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

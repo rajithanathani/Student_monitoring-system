@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "VVIT University",
+    "location": "Guntur, Andhra Pradesh"
+  },
+  {
+    "id": 2,
+    "name": "KL University",
+    "location": "Vaddeswaram, Andhra Pradesh"
+  },
+  {
+    "id": 3,
+    "name": "Vignan University",
+    "location": "Vadlamudi, Andhra Pradesh"
+  }
+]

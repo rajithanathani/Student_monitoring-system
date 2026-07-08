@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universities · Student Monitoring System</title>
+<link rel="icon" href="data:,">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="sms-app">
+
+  <aside class="sms-sidebar">
+    <div class="sms-sidebar__brand">
+      <div class="sms-logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="sms-sidebar__brand-text">Student Monitoring<small>Admin Console</small></div>
+    </div>
+    <nav class="sms-nav">
+      <a href="../index.html" class="sms-nav__link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a href="students.html" class="sms-nav__link"><i class="fa-solid fa-user-graduate"></i> Students</a>
+      <a href="add-student.html" class="sms-nav__link"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+      <a href="universities.html" class="sms-nav__link"><i class="fa-solid fa-building-columns"></i> Universities</a>
+    </nav>
+    <div class="sms-sidebar__footer">© 2026 Student Monitoring System<br>v1.0.0</div>
+  </aside>
+
+  <main class="sms-main">
+    <header class="sms-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="sms-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="sms-topbar__title">
+          <h1>Universities</h1>
+          <p>VVIT University · KL University · Vignan University</p>
+        </div>
+      </div>
+      <div class="sms-topbar__actions">
+        <label class="sms-icon-btn" style="cursor:pointer;" title="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+          <input type="checkbox" id="darkModeToggle" class="d-none">
+        </label>
+        <div class="sms-admin-chip">
+          <div class="sms-admin-chip__avatar">AD</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="sms-content">
+      <div class="row g-3" id="universityCards">
+        <div class="col-12 text-center text-muted py-5">Loading universities...</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/students.js"></script>
+</body>
+</html>
